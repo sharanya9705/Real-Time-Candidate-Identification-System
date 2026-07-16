@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sherlock Candidate Identifier</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Sherlock prototype</p>
+          <h1>Real-time candidate identification</h1>
+        </div>
+        <div class="controls">
+          <select id="scenarioSelect" aria-label="Scenario"></select>
+          <button id="playButton" type="button">Play</button>
+          <button id="stepButton" type="button">Step</button>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="decision-band" id="decisionBand">
+        <div>
+          <span class="label">Current decision</span>
+          <h2 id="decisionName">Need more evidence</h2>
+          <p id="decisionReason">The system is waiting for a stronger confidence margin.</p>
+        </div>
+        <div class="confidence">
+          <span id="confidenceValue">0%</span>
+          <div class="meter"><span id="confidenceMeter"></span></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel participants">
+          <div class="panel-header">
+            <h3>Participants</h3>
+            <span id="eventClock">0 / 0 events</span>
+          </div>
+          <div id="participantList" class="participant-list"></div>
+        </div>
+
+        <div class="panel evidence">
+          <div class="panel-header">
+            <h3>Explanation</h3>
+            <span id="selectedParticipant">No selection</span>
+          </div>
+          <div id="evidenceList" class="evidence-list"></div>
+        </div>
+
+        <div class="panel stream">
+          <div class="panel-header">
+            <h3>Live event stream</h3>
+            <span id="scenarioTruth"></span>
+          </div>
+          <ol id="eventStream" class="event-stream"></ol>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
